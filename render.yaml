@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: used-car-price-precision-backend
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: DB_PATH
+        value: /tmp/predictions.db
