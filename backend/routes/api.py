@@ -49,6 +49,8 @@ def predict_car_price(payload: PredictionRequest, request: Request) -> dict[str,
     req_dict = payload.model_dump()
     try:
         result = predictor.predict(req_dict)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
     except Exception as exc:
         raise HTTPException(status_code=400, detail=f"Prediction failed: {exc}") from exc
 
